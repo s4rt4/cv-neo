@@ -1,0 +1,430 @@
+:root{
+  /* LIGHT THEME */
+  --bg: #e6e6e6;
+  --surface: #e6e6e6;
+  --shadow-dark: #bebebe;
+  --shadow-light: #ffffff;
+  --text: #222;
+  --muted: #555;
+  --accent-start: #7d7d7d;
+  --accent-end: #bdbdbd;
+  --progress-track: #d6d6d6;
+  --progress-height: 12px;
+  --card-radius: 18px;
+  --soft-gap: 20px;
+}
+
+/* DARK THEME overrides */
+body.dark {
+  --bg: #151515;
+  --surface: #151515;
+  --shadow-dark: #0f0f0f;
+  --shadow-light: #262626;
+  --text: #eaeaea;
+  --muted: #bdbdbd;
+  --accent-start: #3b3b3b;
+  --accent-end: #6b6b6b;
+  --progress-track: #262626;
+}
+
+/* ---------- BASE ---------- */
+* { box-sizing: border-box; }
+html,body { height:100%; }
+body{
+  margin:0;
+  padding:32px;
+  display:flex;
+  justify-content:center;
+  font-family: Inter, "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: var(--text);
+  transition: background .35s ease, color .35s ease;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* container */
+.cv-container{
+  width:100%;
+  max-width:900px;
+  padding: 10px;
+  display:flex;
+  flex-direction:column;
+  gap: var(--soft-gap);
+  align-items:stretch;
+}
+
+/* Generic neomorphic card */
+.card, .profile-card {
+  background: var(--surface);
+  border-radius: var(--card-radius);
+  padding: 22px;
+  box-shadow:
+    10px 10px 20px var(--shadow-dark),
+    -10px -10px 20px var(--shadow-light);
+  transition: box-shadow .35s ease, transform .25s ease, background .35s ease;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+
+}
+
+/* make sure headings readable */
+.card h2, .profile-card h1, .card p, .card ul, .card li {
+  margin:0 0 12px 0;
+  color: var(--text);
+}
+
+/* profile card layout */
+.profile-card{
+  display:flex;
+  gap:20px;
+  align-items:center;
+  padding: 24px;
+}
+
+/* profile picture as separate visual element (emboss) */
+.profile-pic {
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  flex:0 0 120px;
+  background-image: url('profile.jpg');
+  background-size: cover;
+  background-position: center;
+  /* emboss look: outer soft + subtle inset */
+  box-shadow:
+    10px 10px 20px var(--shadow-dark),
+    -10px -10px 20px var(--shadow-light),
+    inset 6px 6px 12px rgba(0,0,0,0.08),
+    inset -6px -6px 12px rgba(255,255,255,0.6);
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+
+/* simplified, elegant hover (no rotate) */
+.profile-pic:hover{
+  transform: scale(1.05);
+  box-shadow:
+    12px 12px 26px rgba(0,0,0,0.16),
+    -12px -12px 26px rgba(255,255,255,0.6),
+    inset 4px 4px 10px rgba(0,0,0,0.06),
+    inset -4px -4px 10px rgba(255,255,255,0.35);
+}
+
+/* profile text area */
+.profile-meta {
+  flex:1;
+}
+.profile-meta h1{
+  font-size:1.4rem;
+  margin-bottom:6px;
+}
+.profile-meta .tagline{
+  margin-bottom:10px;
+  color: var(--muted);
+}
+
+/* download button */
+.download-btn{
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  padding:9px 14px;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:600;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow:
+    8px 8px 16px var(--shadow-dark),
+    -8px -8px 16px var(--shadow-light);
+  transition: transform .18s ease, box-shadow .25s ease, color .2s;
+}
+.download-btn:hover{ transform: translateY(-4px); }
+
+/* toggle button */
+.toggle-btn{
+  margin-bottom:6px;
+  align-self:flex-end;
+  padding:10px 14px;
+  border-radius:12px;
+  background: var(--surface);
+  color: var(--text);
+  border:none;
+  font-weight:700;
+  box-shadow:
+    8px 8px 16px var(--shadow-dark),
+    -8px -8px 16px var(--shadow-light);
+  cursor:pointer;
+  transition: background .25s, box-shadow .3s, color .25s, transform .15s;
+}
+.toggle-btn:active{ transform: translateY(1px); }
+
+/* ensure toggle & download text contrast in dark mode */
+body.dark .toggle-btn,
+body.dark .download-btn {
+  color: var(--text); /* var(--text) for dark is light color */
+}
+
+/* Social icons: rounded rectangle with neomorphic shadow */
+.social-links {
+  display:flex;
+  gap:12px;
+  justify-content:flex-start;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.social-links a {
+  width:52px;
+  height:38px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:10px;
+  background: var(--surface);
+  color: var(--muted);
+  text-decoration:none;
+  box-shadow:
+    8px 8px 16px var(--shadow-dark),
+    -8px -8px 16px var(--shadow-light);
+  transition: transform .18s ease, box-shadow .28s ease, color .18s;
+  font-size:1.1rem;
+}
+.social-links a:hover{
+  transform: translateY(-4px);
+  color: var(--text);
+  box-shadow:
+    6px 6px 12px rgba(0,0,0,0.14),
+    -6px -6px 12px rgba(255,255,255,0.45);
+}
+
+/* Skills: progress track with inset + neutral darker fill */
+.skill-bar { margin:12px 0; }
+.skill-bar p{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:0 0 8px 0;
+  font-size:0.95rem;
+  color: var(--muted);
+}
+.progress{
+  height: var(--progress-height);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(0,0,0,0.02)), var(--progress-track);
+  box-shadow: inset 4px 4px 8px rgba(0,0,0,0.08), inset -4px -4px 8px rgba(255,255,255,0.6);
+  overflow:hidden;
+}
+.fill{
+  height:100%;
+  width:0; /* animated by JS */
+  background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+  border-radius:999px;
+  transition: width 900ms cubic-bezier(.2,.9,.2,1);
+  box-shadow: inset -2px -2px 6px rgba(255,255,255,0.06), inset 2px 2px 6px rgba(0,0,0,0.16);
+}
+
+/* Dark tweaks for progress fill to keep neutral look */
+body.dark .fill{
+  background: linear-gradient(90deg, #3b3b3b, #5b5b5b);
+}
+
+/* content lists */
+.card ul { padding-left:18px; margin:0; color:var(--muted); }
+.card li { margin-bottom:8px; font-size:0.98rem; }
+
+/* small helpers & responsive */
+a, button { outline:none; }
+@media (max-width:720px){
+  .profile-card { flex-direction:column; align-items:center; text-align:center; gap:14px; }
+  .profile-meta { width:100%; }
+  .social-links { justify-content:center; }
+  .cv-container { padding:12px; }
+}
+
+/* Animasi hover untuk icon di h2 */
+.card h2 i {
+  transition: transform 0.3s ease, color 0.3s ease;
+  margin-right: 8px;
+}
+
+.card h2:hover i {
+  transform: scale(1.2) rotate(8deg);
+  color: var(--muted); /* bisa diganti var(--text) kalau mau lebih kontras */
+}
+
+/* Divider animasi */
+.card h2 {
+  position: relative;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+}
+
+.card h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--text);
+  opacity: 0;
+  border-radius: 2px;
+  transition: width 0.4s ease, opacity 0.3s ease;
+}
+
+.card:hover h2::after {
+  width: 150px;   /* panjang divider muncul saat hover */
+  opacity: 0.4;
+}
+
+/* Social media icons with neumorphism style */
+.social-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.social-icons a {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1.2rem;
+  box-shadow: 4px 4px 8px var(--shadow-dark),
+              -4px -4px 8px var(--shadow-light);
+  transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+  transform: translateY(-4px) scale(1.1);
+  box-shadow: inset 3px 3px 6px var(--shadow-dark),
+              inset -3px -3px 6px var(--shadow-light);
+  color: var(--accent, #0077b5); /* opsional: warna highlight */
+}
+
+/* Sub-heading in Skills */
+.card h3 {
+  margin-top: 16px;
+  margin-bottom: 8px;
+  font-size: 1rem;
+  color: var(--text);
+  opacity: 0.8;
+}
+
+/* Progress bar neumorphism */
+.progress-bar {
+  background: var(--bg);
+  border-radius: 12px;
+  box-shadow: inset 3px 3px 6px var(--shadow-dark),
+              inset -3px -3px 6px var(--shadow-light);
+  margin-bottom: 10px;
+  overflow: hidden;
+  height: 20px;
+  position: relative;
+}
+
+.progress-bar span {
+  display: block;
+  height: 100%;
+  padding-left: 10px;
+  line-height: 20px;
+  font-size: 0.8rem;
+  color: var(--text);
+  background: linear-gradient(90deg, #555, #999);
+  border-radius: 12px;
+  box-shadow: inset 2px 2px 4px rgba(0,0,0,0.4),
+              inset -2px -2px 4px rgba(255,255,255,0.3);
+  transition: width 1s ease;
+}
+
+/* Skill wrapper */
+.skill {
+  margin-bottom: 15px;
+}
+
+.skill-name {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* Progress bar neumorphism */
+.progress-bar {
+  background: var(--bg);
+  border-radius: 12px;
+  box-shadow: inset 3px 3px 6px var(--shadow-dark),
+              inset -3px -3px 6px var(--shadow-light);
+  overflow: hidden;
+  height: 22px;
+  position: relative;
+}
+
+.progress-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #444, #999);
+  border-radius: 12px;
+  position: relative;
+  transition: width 1s ease;
+}
+
+/* Percentage text inside progress */
+.progress-bar .percent {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+}
+/* Skill wrapper */
+.skill {
+  margin-bottom: 15px;
+}
+
+.skill-name {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* Progress bar neumorphism */
+.progress-bar {
+  background: var(--bg);
+  border-radius: 10px;
+  box-shadow: inset 2px 2px 4px var(--shadow-dark),
+              inset -2px -2px 4px var(--shadow-light);
+  overflow: hidden;
+  height: 12px; /* diperkecil supaya hemat ruang */
+  position: relative;
+}
+
+.progress-bar span {
+  display: block;
+  height: 100%;
+  width: 0; /* start dari 0 */
+  background: linear-gradient(90deg, #444, #999);
+  border-radius: 10px;
+  position: relative;
+  transition: width 1.2s ease; /* animasi isi */
+}
+
+/* Percentage text */
+.progress-bar .percent {
+  position: absolute;
+  right: 8px;
+  top: -18px; /* pindah ke atas bar biar bar tetap tipis */
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text);
+  opacity: 0.8;
+}
